@@ -686,7 +686,7 @@ class _SegmentedRow<T> extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
-                        color: opt.$1 == selected ? c.text : c.muted,
+                        color: opt.$1 == selected ? c.text : c.text2,
                       ),
                     ),
                   ),
