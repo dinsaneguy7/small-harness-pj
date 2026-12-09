@@ -1,0 +1,97 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smar/data/repositories/agent_repository.dart';
+import 'package:smar/data/repositories/settings_repository.dart';
+import 'package:smar/data/repositories/workspace_repository.dart';
+import 'package:smar/data/services/llm_service.dart';
+import 'package:smar/data/services/media_picker_service.dart';
+import 'package:smar/data/services/secure_key_service.dart';
+import 'package:smar/data/services/workspace_storage_service.dart';
+import 'package:smar/main.dart';
+
+Future<SmarApp> _buildTestApp(Directory tmp) async {
+  final workspaceRepo = WorkspaceRepository(
+    storageService: WorkspaceStorageService(directoryProvider: () async => tmp),
+  );
+  await workspaceRepo.load();
+
+  final settingsRepo = SettingsRepository(
+    secureKeyService: SecureKeyService(),
+  );
+  final agentRepo = AgentRepository(
+    workspaceRepository: workspaceRepo,
+    settingsRepository: settingsRepo,
+    llmService: LlmService(),
+  );
+
+  return SmarApp(
+    agentRepository: agentRepo,
+    workspaceRepository: workspaceRepo,
+    settingsRepository: settingsRepo,
+    mediaPickerService: MediaPickerService(),
+  );
+}
+
+void main() {
+  testWidgets('SMAR core flows and accessibility guidelines', (tester) async {
+    final tmp = await Directory.systemTemp.createTemp('smar_widget_test_');
+    addTearDown(() => tmp.delete(recursive: true));
+
+    final app = await _buildTestApp(tmp);
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+
+    // 1. Chats tab renders SMAR wordmark, Agent Builder hero, and Fashion Helper
+    expect(find.text('SMAR'), findsOneWidget);
+    expect(find.text('Agent Builder'), findsOneWidget);
+    expect(find.text('Fashion Helper'), findsOneWidget);
+
+    // Check accessibility guidelines on Chats screen
+    final handle = tester.ensureSemantics();
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+
+    // 2. Open Fashion Helper chat and send a quick reply
+    await tester.tap(find.text('Fashion Helper'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Message Fashion Helper'), findsOneWidget);
+    await tester.tap(find.text('Outfit for Friday'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('28°C'), findsOneWidget);
+
+    // Back to Chats
+    await tester.tap(find.byTooltip('Back to chats'));
+    await tester.pumpAndSettle();
+
+    // 3. Navigate to Build tab and check flow + templates
+    await tester.tap(find.text('Build'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 agents'), findsOneWidget);
+
+    // 4. Navigate to Workspace tab and open a file
+    await tester.tap(find.text('Workspace'));
+    await tester.pumpAndSettle();
+    expect(find.text('style-profile.md'), findsOneWidget);
+    await tester.tap(find.text('style-profile.md'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit notes'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back to workspace'));
+    await tester.pumpAndSettle();
+
+    // 5. Navigate to Settings tab and toggle Dark mode
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Models & Providers'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Dark'), 200);
+    await tester.tap(find.text('Dark'));
+    await tester.pumpAndSettle();
+
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    handle.dispose();
+  });
+}
