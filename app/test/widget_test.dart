@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smar/data/repositories/agent_repository.dart';
 import 'package:smar/data/repositories/settings_repository.dart';
@@ -29,7 +31,9 @@ void main() {
     final agentRepo = AgentRepository(
       workspaceRepository: workspaceRepo,
       settingsRepository: settingsRepo,
-      llmService: LlmService(),
+      llmService: LlmService(
+        client: MockClient((_) async => http.Response('{}', 500)),
+      ),
     );
 
     testApp = SmarApp(
@@ -68,6 +72,7 @@ void main() {
     expect(find.text('Message Fashion Helper'), findsOneWidget);
     await tester.tap(find.text('Outfit for Friday'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.textContaining('28°C'), 300);
     expect(find.textContaining('28°C'), findsOneWidget);
 
     // Back to Chats
