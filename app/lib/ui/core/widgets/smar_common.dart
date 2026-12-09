@@ -25,7 +25,6 @@ class SmarSectionLabel extends StatelessWidget {
           ),
         ),
       ),
-    ),
     );
   }
 }
