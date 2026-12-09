@@ -466,8 +466,8 @@ class IdentityFaceBadge extends StatelessWidget {
     final face = isBuilder ? 'hexagon' : _pick(_faces, '$seed-face');
     final eyes = isBuilder ? 'cross' : _pick(_eyes, '$seed-eyes');
     final accent = isBuilder ? 'circle' : _pick(_accents, '$seed-accent');
-    final themeKey =
-        themeOverride ?? (isBuilder ? 'slate' : _pick(_themes, '$seed-theme'));
+    final String themeKey = themeOverride ??
+        (isBuilder ? 'slate' : _pick<String>(_themes, '$seed-theme'));
     final style = SmarChatIdentityStyle.of(themeKey, isDark: c.isDark);
 
     return ClipRRect(
