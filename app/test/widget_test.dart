@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -72,7 +73,11 @@ void main() {
     expect(find.text('Message Fashion Helper'), findsOneWidget);
     await tester.tap(find.text('Outfit for Friday'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.textContaining('28°C'), 300);
+    await tester.scrollUntilVisible(
+      find.textContaining('28°C'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('28°C'), findsOneWidget);
 
     // Back to Chats
