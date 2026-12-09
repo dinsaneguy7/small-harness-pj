@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../domain/models/chat_message.dart';
-import '../core/theme/smar_theme.dart';
-import '../core/widgets/smar_common.dart';
-import '../core/widgets/smar_illustrations.dart';
+import 'package:smar/domain/models/chat_message.dart';
+import 'package:smar/ui/core/theme/smar_theme.dart';
+import 'package:smar/ui/core/widgets/smar_common.dart';
+import 'package:smar/ui/core/widgets/smar_illustrations.dart';
 
 class ChatCardWidget extends StatelessWidget {
   const ChatCardWidget({

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../data/repositories/agent_repository.dart';
-import '../../data/repositories/workspace_repository.dart';
-import '../../domain/models/workspace_file.dart';
-import '../core/theme/smar_theme.dart';
-import '../core/widgets/smar_common.dart';
-import '../core/widgets/smar_illustrations.dart';
+import 'package:smar/data/repositories/agent_repository.dart';
+import 'package:smar/data/repositories/workspace_repository.dart';
+import 'package:smar/domain/models/workspace_file.dart';
+import 'package:smar/ui/core/theme/smar_theme.dart';
+import 'package:smar/ui/core/widgets/smar_common.dart';
+import 'package:smar/ui/core/widgets/smar_illustrations.dart';
 
 class FileScreen extends StatelessWidget {
   const FileScreen({

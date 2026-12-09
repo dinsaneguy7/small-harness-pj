@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../data/repositories/agent_repository.dart';
-import '../../domain/models/agent.dart';
-import '../core/theme/smar_theme.dart';
-import '../core/widgets/smar_common.dart';
-import '../core/widgets/smar_illustrations.dart';
+import 'package:smar/data/repositories/agent_repository.dart';
+import 'package:smar/domain/models/agent.dart';
+import 'package:smar/ui/core/theme/smar_theme.dart';
+import 'package:smar/ui/core/widgets/smar_common.dart';
+import 'package:smar/ui/core/widgets/smar_illustrations.dart';
 
 class ChatsScreen extends StatefulWidget {
   const ChatsScreen({

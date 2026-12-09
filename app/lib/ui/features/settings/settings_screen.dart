@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../data/repositories/agent_repository.dart';
-import '../../data/repositories/settings_repository.dart';
-import '../../data/repositories/workspace_repository.dart';
-import '../../domain/models/provider_config.dart';
-import '../core/theme/smar_theme.dart';
-import '../core/widgets/smar_common.dart';
-import '../core/widgets/smar_illustrations.dart';
+import 'package:smar/data/repositories/agent_repository.dart';
+import 'package:smar/data/repositories/settings_repository.dart';
+import 'package:smar/data/repositories/workspace_repository.dart';
+import 'package:smar/domain/models/provider_config.dart';
+import 'package:smar/ui/core/theme/smar_theme.dart';
+import 'package:smar/ui/core/widgets/smar_common.dart';
+import 'package:smar/ui/core/widgets/smar_illustrations.dart';
 import 'settings_sheets.dart';
 
 class SettingsScreen extends StatelessWidget {

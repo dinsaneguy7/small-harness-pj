@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
-import '../../data/repositories/agent_repository.dart';
-import '../../data/repositories/settings_repository.dart';
-import '../../data/repositories/workspace_repository.dart';
-import '../../data/services/media_picker_service.dart';
-import '../../domain/models/agent.dart';
-import '../build/build_screen.dart';
-import '../chat/chat_screen.dart';
-import '../chats/chats_screen.dart';
-import '../core/theme/smar_theme.dart';
-import '../core/widgets/smar_common.dart';
-import '../settings/settings_screen.dart';
-import '../workspace/file_screen.dart';
-import '../workspace/workspace_screen.dart';
+import 'package:smar/data/repositories/agent_repository.dart';
+import 'package:smar/data/repositories/settings_repository.dart';
+import 'package:smar/data/repositories/workspace_repository.dart';
+import 'package:smar/data/services/media_picker_service.dart';
+import 'package:smar/domain/models/agent.dart';
+import 'package:smar/ui/features/build/build_screen.dart';
+import 'package:smar/ui/features/chat/chat_screen.dart';
+import 'package:smar/ui/features/chats/chats_screen.dart';
+import 'package:smar/ui/core/theme/smar_theme.dart';
+import 'package:smar/ui/core/widgets/smar_common.dart';
+import 'package:smar/ui/features/settings/settings_screen.dart';
+import 'package:smar/ui/features/workspace/file_screen.dart';
+import 'package:smar/ui/features/workspace/workspace_screen.dart';
 
 enum AppTab { chats, build, workspace, settings }
 

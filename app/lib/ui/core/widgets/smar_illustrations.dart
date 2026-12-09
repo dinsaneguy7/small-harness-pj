@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../domain/models/agent.dart';
-import '../theme/smar_theme.dart';
+import 'package:smar/domain/models/agent.dart';
+import 'package:smar/ui/core/theme/smar_theme.dart';
 
 /// Vector brand mark matching the SMAR geometric frame + vermillion S-curve.
 class SmarBrandMark extends StatelessWidget {
