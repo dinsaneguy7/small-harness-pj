@@ -95,6 +95,7 @@ void main() {
     expect(find.text('style-profile.md'), findsOneWidget);
     await tester.tap(find.text('style-profile.md'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Edit notes'), 200);
     expect(find.text('Edit notes'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Back to workspace'));
