@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smar/data/repositories/agent_repository.dart';
 import 'package:smar/data/repositories/settings_repository.dart';
 import 'package:smar/data/repositories/workspace_repository.dart';
@@ -15,6 +16,12 @@ import 'package:smar/domain/models/chat_message.dart';
 import 'package:smar/domain/models/provider_config.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   group('WorkspaceStorageService & WorkspaceRepository', () {
     test('seeds default markdown files and persists edits', () async {
       final tmp = await Directory.systemTemp.createTemp('smar_ws_test_');

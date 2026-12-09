@@ -294,8 +294,11 @@ class _AgentBuilderHero extends StatelessWidget {
                     InkWell(
                       onTap: onOpenBuilder,
                       borderRadius: BorderRadius.circular(6),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minWidth: 48,
+                          minHeight: 48,
+                        ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -472,10 +475,11 @@ class TemplateRailCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.smar;
-    return Semantics(
-      button: true,
-      label: '${template.name}, ${template.note}',
-      child: InkWell(
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: false,
+        child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(SmarTheme.radius),
         child: Container(
@@ -527,6 +531,7 @@ class TemplateRailCard extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }

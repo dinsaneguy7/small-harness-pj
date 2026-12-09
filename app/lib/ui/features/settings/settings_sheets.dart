@@ -284,8 +284,8 @@ void openApiKeysSheet(
                                 ),
                                 tooltip: 'Show or hide ${p.name} key',
                                 constraints: const BoxConstraints(
-                                  minWidth: 44,
-                                  minHeight: 44,
+                                  minWidth: 48,
+                                  minHeight: 48,
                                 ),
                                 icon: Icon(
                                   (revealed[p.id] ?? false)
@@ -348,7 +348,7 @@ void openApiKeysSheet(
                                       },
                                       style: TextButton.styleFrom(
                                         foregroundColor: c.accent,
-                                        minimumSize: const Size(0, 36),
+                                        minimumSize: const Size(48, 48),
                                       ),
                                       child: const Text('Clear'),
                                     ),

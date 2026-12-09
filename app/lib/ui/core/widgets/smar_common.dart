@@ -25,6 +25,7 @@ class SmarSectionLabel extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }
@@ -86,7 +87,7 @@ class SmarPrimaryButton extends StatelessWidget {
         foregroundColor: c.onAccent,
         disabledBackgroundColor: c.soft2,
         disabledForegroundColor: c.muted,
-        minimumSize: Size(expand ? double.infinity : 0, compact ? 44 : 48),
+        minimumSize: Size(expand ? double.infinity : 48, 48),
         padding: EdgeInsets.symmetric(horizontal: compact ? 16 : 20, vertical: 10),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(SmarTheme.radius),
@@ -124,7 +125,7 @@ class SmarSecondaryButton extends StatelessWidget {
       style: TextButton.styleFrom(
         backgroundColor: c.soft,
         foregroundColor: c.text,
-        minimumSize: Size(expand ? double.infinity : 0, compact ? 44 : 48),
+        minimumSize: Size(expand ? double.infinity : 48, 48),
         padding: EdgeInsets.symmetric(horizontal: compact ? 16 : 20, vertical: 10),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(SmarTheme.radius),
@@ -157,12 +158,12 @@ class SmarRadioRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.smar;
-    return Semantics(
-      inMutuallyExclusiveGroup: true,
-      selected: selected,
-      button: true,
-      label: subtitle != null ? '$title, $subtitle' : title,
-      child: InkWell(
+    return MergeSemantics(
+      child: Semantics(
+        inMutuallyExclusiveGroup: true,
+        selected: selected,
+        button: true,
+        child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(SmarTheme.radius),
         child: Container(
@@ -217,6 +218,7 @@ class SmarRadioRow extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }

@@ -202,30 +202,31 @@ class _NavTabItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.smar;
     return Expanded(
-      child: Semantics(
-        button: true,
-        selected: selected,
-        label: label,
-        child: InkWell(
-          onTap: onTap,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
-                size: 22,
-                color: selected ? c.accent : c.muted,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: selected ? c.text : c.muted,
+      child: MergeSemantics(
+        child: Semantics(
+          button: true,
+          selected: selected,
+          child: InkWell(
+            onTap: onTap,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  icon,
+                  size: 22,
+                  color: selected ? c.accent : c.muted,
                 ),
-              ),
-            ],
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: selected ? c.text : c.muted,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

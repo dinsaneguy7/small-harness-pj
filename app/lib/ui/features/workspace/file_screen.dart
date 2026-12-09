@@ -171,7 +171,7 @@ class FileScreen extends StatelessWidget {
                       label: const Text('Add fact'),
                       style: TextButton.styleFrom(
                         foregroundColor: c.accent,
-                        minimumSize: const Size(0, 44),
+                        minimumSize: const Size(48, 48),
                       ),
                     ),
                   ),

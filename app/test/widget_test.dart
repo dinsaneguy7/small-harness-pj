@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smar/data/repositories/agent_repository.dart';
 import 'package:smar/data/repositories/settings_repository.dart';
 import 'package:smar/data/repositories/workspace_repository.dart';
@@ -34,6 +35,10 @@ Future<SmarApp> _buildTestApp(Directory tmp) async {
 }
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('SMAR core flows and accessibility guidelines', (tester) async {
     final tmp = await Directory.systemTemp.createTemp('smar_widget_test_');
     addTearDown(() => tmp.delete(recursive: true));
@@ -51,6 +56,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
 
     // 2. Open Fashion Helper chat and send a quick reply
     await tester.tap(find.text('Fashion Helper'));
@@ -92,6 +98,7 @@ void main() {
 
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
     handle.dispose();
   });
 }

@@ -549,9 +549,7 @@ class _SwitchRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.smar;
-    return Semantics(
-      toggled: value,
-      label: label,
+    return MergeSemantics(
       child: Container(
         constraints: const BoxConstraints(minHeight: 56),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
@@ -562,13 +560,16 @@ class _SwitchRow extends StatelessWidget {
             Expanded(
               child: Text(label, style: TextStyle(fontSize: 16, color: c.text)),
             ),
-            Switch(
-              value: value,
-              onChanged: onChanged,
-              activeThumbColor: SmarPalette.paper,
-              activeTrackColor: c.accent,
-              inactiveThumbColor: SmarPalette.paper,
-              inactiveTrackColor: c.lineStrong,
+            Semantics(
+              label: label,
+              child: Switch(
+                value: value,
+                onChanged: onChanged,
+                activeThumbColor: SmarPalette.paper,
+                activeTrackColor: c.accent,
+                inactiveThumbColor: SmarPalette.paper,
+                inactiveTrackColor: c.lineStrong,
+              ),
             ),
           ],
         ),
@@ -613,7 +614,7 @@ class _ParamStepperRow extends StatelessWidget {
               IconButton(
                 onPressed: onDecrement,
                 tooltip: 'Decrease $label',
-                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 icon: Icon(Icons.remove, size: 18, color: c.text),
               ),
               SizedBox(
@@ -631,7 +632,7 @@ class _ParamStepperRow extends StatelessWidget {
               IconButton(
                 onPressed: onIncrement,
                 tooltip: 'Increase $label',
-                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 icon: Icon(Icons.add, size: 18, color: c.text),
               ),
             ],
@@ -674,7 +675,7 @@ class _SegmentedRow<T> extends StatelessWidget {
                   onTap: () => onSelect(opt.$1),
                   borderRadius: BorderRadius.circular(6),
                   child: Container(
-                    constraints: const BoxConstraints(minHeight: 44),
+                    constraints: const BoxConstraints(minHeight: 48),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: opt.$1 == selected ? c.canvas : Colors.transparent,

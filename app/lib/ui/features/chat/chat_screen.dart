@@ -378,8 +378,8 @@ class _ChatScreenState extends State<ChatScreen> {
                           ),
                         ),
                         Positioned(
-                          top: -6,
-                          right: -6,
+                          top: -12,
+                          right: -12,
                           child: Semantics(
                             button: true,
                             label: 'Remove ${att.name}',
@@ -387,17 +387,24 @@ class _ChatScreenState extends State<ChatScreen> {
                               onTap: () => setState(
                                 () => _stagedAttachments.removeAt(index),
                               ),
-                              child: Container(
-                                width: 24,
-                                height: 24,
-                                decoration: BoxDecoration(
-                                  color: SmarPalette.carbon,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  Icons.close,
-                                  size: 14,
-                                  color: Colors.white,
+                              borderRadius: BorderRadius.circular(24),
+                              child: SizedBox(
+                                width: 48,
+                                height: 48,
+                                child: Center(
+                                  child: Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: BoxDecoration(
+                                      color: SmarPalette.carbon,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.close,
+                                      size: 14,
+                                      color: Colors.white,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
