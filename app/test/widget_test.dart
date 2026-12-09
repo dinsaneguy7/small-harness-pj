@@ -11,40 +11,43 @@ import 'package:smar/data/services/secure_key_service.dart';
 import 'package:smar/data/services/workspace_storage_service.dart';
 import 'package:smar/main.dart';
 
-Future<SmarApp> _buildTestApp(Directory tmp) async {
-  final workspaceRepo = WorkspaceRepository(
-    storageService: WorkspaceStorageService(directoryProvider: () async => tmp),
-  );
-  await workspaceRepo.load();
-
-  final settingsRepo = SettingsRepository(
-    secureKeyService: SecureKeyService(),
-  );
-  final agentRepo = AgentRepository(
-    workspaceRepository: workspaceRepo,
-    settingsRepository: settingsRepo,
-    llmService: LlmService(),
-  );
-
-  return SmarApp(
-    agentRepository: agentRepo,
-    workspaceRepository: workspaceRepo,
-    settingsRepository: settingsRepo,
-    mediaPickerService: MediaPickerService(),
-  );
-}
-
 void main() {
-  setUp(() {
+  late Directory tmp;
+  late SmarApp testApp;
+
+  setUp(() async {
     SharedPreferences.setMockInitialValues({});
+    tmp = await Directory.systemTemp.createTemp('smar_widget_test_');
+    final workspaceRepo = WorkspaceRepository(
+      storageService: WorkspaceStorageService(directoryProvider: () async => tmp),
+    );
+    await workspaceRepo.load();
+
+    final settingsRepo = SettingsRepository(
+      secureKeyService: SecureKeyService(),
+    );
+    final agentRepo = AgentRepository(
+      workspaceRepository: workspaceRepo,
+      settingsRepository: settingsRepo,
+      llmService: LlmService(),
+    );
+
+    testApp = SmarApp(
+      agentRepository: agentRepo,
+      workspaceRepository: workspaceRepo,
+      settingsRepository: settingsRepo,
+      mediaPickerService: MediaPickerService(),
+    );
+  });
+
+  tearDown(() async {
+    if (await tmp.exists()) {
+      await tmp.delete(recursive: true);
+    }
   });
 
   testWidgets('SMAR core flows and accessibility guidelines', (tester) async {
-    final tmp = await Directory.systemTemp.createTemp('smar_widget_test_');
-    addTearDown(() => tmp.delete(recursive: true));
-
-    final app = await _buildTestApp(tmp);
-    await tester.pumpWidget(app);
+    await tester.pumpWidget(testApp);
     await tester.pumpAndSettle();
 
     // 1. Chats tab renders SMAR wordmark, Agent Builder hero, and Fashion Helper

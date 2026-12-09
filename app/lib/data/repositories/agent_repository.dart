@@ -486,8 +486,8 @@ class AgentRepository extends ChangeNotifier {
     }
   }
 
-  static List<Agent> _defaultAgents() => const [
-        Agent(
+  static List<Agent> _defaultAgents() => [
+        const Agent(
           id: 'builder',
           name: 'Agent Builder',
           art: 'builder',
@@ -498,7 +498,7 @@ class AgentRepository extends ChangeNotifier {
           unread: 2,
           type: AgentType.system,
         ),
-        Agent(
+        const Agent(
           id: 'fashion',
           name: 'Fashion Helper',
           art: 'hanger',
@@ -511,7 +511,7 @@ class AgentRepository extends ChangeNotifier {
           memoryCount: 3,
           allowedFiles: ['style-profile.md', 'measurements.md', 'wardrobe.md'],
         ),
-        Agent(
+        const Agent(
           id: 'trip',
           name: 'Trip Planner',
           art: 'compass',
@@ -524,7 +524,7 @@ class AgentRepository extends ChangeNotifier {
           memoryCount: 1,
           allowedFiles: ['trip-notes.md'],
         ),
-        Agent(
+        const Agent(
           id: 'fitness',
           name: 'Fitness Coach',
           art: 'bars',
