@@ -104,7 +104,8 @@ void main() {
     // 5. Navigate to Settings tab and toggle Dark mode
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
-    expect(find.text('Models & Providers'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('MODELS & PROVIDERS'), 200);
+    expect(find.text('MODELS & PROVIDERS'), findsOneWidget);
 
     await tester.scrollUntilVisible(find.text('Dark'), 200);
     await tester.tap(find.text('Dark'));
