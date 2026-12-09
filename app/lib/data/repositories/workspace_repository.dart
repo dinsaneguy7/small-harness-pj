@@ -6,8 +6,7 @@ import '../../domain/models/workspace_file.dart';
 import '../services/workspace_storage_service.dart';
 
 class WorkspaceRepository extends ChangeNotifier {
-  WorkspaceRepository({required WorkspaceStorageService storageService})
-      : _storageService = storageService;
+  WorkspaceRepository({required this._storageService});
 
   final WorkspaceStorageService _storageService;
 

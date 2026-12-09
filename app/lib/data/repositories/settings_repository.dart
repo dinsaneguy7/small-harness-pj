@@ -7,8 +7,7 @@ import '../../domain/models/provider_config.dart';
 import '../services/secure_key_service.dart';
 
 class SettingsRepository extends ChangeNotifier {
-  SettingsRepository({required SecureKeyService secureKeyService})
-      : _secureKeyService = secureKeyService;
+  SettingsRepository({required this._secureKeyService});
 
   static const _prefsKey = 'smar_settings_v1';
 

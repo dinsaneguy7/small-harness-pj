@@ -6,8 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../domain/models/workspace_file.dart';
 
 class WorkspaceStorageService {
-  WorkspaceStorageService({Future<Directory> Function()? directoryProvider})
-      : _directoryProvider = directoryProvider;
+  WorkspaceStorageService({this._directoryProvider});
 
   final Future<Directory> Function()? _directoryProvider;
 
